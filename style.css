@@ -143,6 +143,15 @@ input {
 	border-radius: 3px;
 }
 
+textarea#imageDescription {
+	margin: 0 auto;
+	width: 120%;
+	height: 18rem;
+	position: relative;
+	left: 10rem;
+	font-family: inherit;
+}
+
 input:where(:focus, :active) {
 	outline: none;
 	background: #EEE;
