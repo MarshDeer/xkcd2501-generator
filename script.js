@@ -22,6 +22,11 @@ buttonCopy.addEventListener('click', async function copyImage() {
 	window.alert('Copied the comic to your clipboard!');
 })
 
+buttonDescriptionCopy.addEventListener('click', async function copyDescription() {
+	await navigator.clipboard.writeText(imageDescription.value);
+	window.alert('Copied the comic description to your clipboard!');
+})
+
 function draw() {
 	let topic = inputTopic.value || 'Silicate Chemistry';
 	let plural_topic = inputPluralTopic.checked;
@@ -33,7 +38,16 @@ function draw() {
 
 	let text1 = `${topic} ${topic_verb} second nature to us ${experts}, so it's easy to forget that the average person probably only knows ${example}.`
 	let text2 = `And ${response}, of course.`
-	
+
+	let image_description = `[Ponytail and Cueball are talking. Ponytail has her hand raised, palm up, towards Cueball.]
+Ponytail: ${text1}
+Cueball: ${text2}
+Ponytail: Of course.
+
+[Caption below the panel]
+Even when they're trying to compensate for it, experts in anything wildly overestimate the average person's familiarity with their field.
+`
+	imageDescription.value = image_description;
 	ctx.clearRect(0, 0, canvas.width, canvas.height);
 	ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 	
